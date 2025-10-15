@@ -1,0 +1,60 @@
+# Particle Filter Configuration
+
+particle_filter:
+  num_particles: 500
+  
+  # Motion model parameters
+  motion_model:
+    alpha1: 0.1  # Rotation noise from rotation
+    alpha2: 0.1  # Rotation noise from translation
+    alpha3: 0.05 # Translation noise from translation
+    alpha4: 0.05 # Translation noise from rotation
+  
+  # Sensor model parameters
+  sensor_model:
+    z_hit: 0.9        # Weight for correct measurements
+    z_random: 0.1     # Weight for random measurements
+    sigma_hit: 0.2    # Measurement noise std dev (meters)
+    max_range: 10.0   # Maximum sensor range
+    num_beams: 10     # Number of beams to use (subsampled)
+  
+  # Resampling
+  resample_threshold: 0.5  # ESS threshold (fraction of N)
+  
+  # Initialization
+  init_noise:
+    position_std: 0.5    # meters
+    orientation_std: 0.2 # radians
+
+# MAAPL enhancements
+maapl:
+  use_anchors: true
+  use_attention: false
+  use_sinkhorn: true
+  
+  # Anchor bank
+  anchors:
+    descriptor_dim: 36
+    matching_threshold: 0.3
+    injection_ratio: 0.1
+    check_interval: 5  # Check anchors every N steps
+    build_interval: 30 # Add anchor every N steps during mapping
+  
+  # Attention module
+  attention:
+    feature_dim: 8
+    hidden_dim: 16
+    num_heads: 2
+  
+  # Sinkhorn resampling
+  sinkhorn:
+    regularization: 0.01
+    max_iterations: 100
+
+# Map configuration
+map:
+  resolution: 0.05  # meters per pixel
+  width: 20.0       # meters
+  height: 5.0       # meters
+  origin: [0.0, 0.0]
+  map_type: 'corridor'  # corridor, rooms, maze, open

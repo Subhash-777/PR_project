@@ -1,0 +1,64 @@
+# Evaluation Configuration
+
+scenarios:
+  - name: "normal_tracking"
+    map_type: "corridor"
+    trajectory_type: "circular"
+    num_steps: 300
+    add_kidnapping: false
+    
+  - name: "kidnapped_robot"
+    map_type: "rooms"
+    trajectory_type: "square"
+    num_steps: 400
+    add_kidnapping: true
+    kidnap_times: [100, 250]  # Timesteps to teleport robot
+    
+  - name: "loop_closure"
+    map_type: "maze"
+    trajectory_type: "circular"
+    num_steps: 500
+    add_kidnapping: false
+
+# Methods to compare
+methods:
+  - name: "baseline_mcl"
+    use_anchors: false
+    use_attention: false
+    use_sinkhorn: false
+    
+  - name: "mcl_anchors"
+    use_anchors: true
+    use_attention: false
+    use_sinkhorn: false
+    
+  - name: "mcl_anchors_attention"
+    use_anchors: true
+    use_attention: true
+    use_sinkhorn: false
+    
+  - name: "maapl_full"
+    use_anchors: true
+    use_attention: false
+    use_sinkhorn: true
+
+# Metrics to compute
+metrics:
+  - rmse
+  - ate
+  - ess
+  - convergence_time
+  - success_rate
+  - computation_time
+
+# Visualization
+visualization:
+  save_plots: true
+  save_animations: false
+  plot_interval: 10  # Plot every N steps
+  
+# Output
+output:
+  results_dir: "results"
+  save_raw_data: true
+  save_trajectories: true
